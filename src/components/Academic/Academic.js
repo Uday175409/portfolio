@@ -7,6 +7,22 @@ import Particle from "../Particle";
 function Academic() {
   const academicData = [
     {
+      title: "College Semester 6",
+      year: "2026",
+      image: require("../../Assets/Academic/sem6.png"),
+      description: "Sixth Semester Results",
+      score: "8.77",
+      scoreType: "SPI"
+    },
+    {
+      title: "College Semester 5",
+      year: "2026",
+      image: require("../../Assets/Academic/sem5.jpg"),
+      description: "Fifth Semester Results",
+      score: "7.90",
+      scoreType: "SPI"
+    },
+    {
       title: "College Semester 4",
       year: "2025",
       image: require("../../Assets/Academic/sem4.jpeg"),
