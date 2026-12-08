@@ -1,0 +1,101 @@
+[
+  {
+    "title": "Databricks Certified Data Engineer Associate",
+    "description": "Industry certification validating core skills in the Databricks Lakehouse Platform, Apache Spark, Delta Lake, and production data engineering pipelines.",
+    "category": "Professional",
+    "file": "professional/Databricks associate.pdf",
+    "issuer": "Databricks",
+    "date": "October 16, 2026",
+    "priority": 4,
+    "featured": true,
+    "highlightLabel": "Professional Certification"
+  },
+  {
+    "title": "Exploratory Data Analysis for Machine Learning",
+    "description": "Comprehensive course covering data exploration techniques, statistical analysis, and data visualization methods for machine learning projects.",
+    "category": "Course",
+    "file": "course/Exploratory Data Analysis for Machine Learning.pdf",
+    "priority": 3,
+    "featured": false
+  },
+  {
+    "title": "Inheritance and Data Structures in Java",
+    "description": "Advanced Java programming course focusing on object-oriented programming concepts, inheritance principles, and data structure implementations.",
+    "category": "Course",
+    "file": "course/Inheritance and Data Structures in Java.pdf",
+    "priority": 3,
+    "featured": false
+  },
+  {
+    "title": "Introduction to HTML, CSS, & JavaScript",
+    "description": "Foundational web development course covering frontend technologies including HTML markup, CSS styling, and JavaScript programming.",
+    "category": "Course",
+    "file": "course/Introduction to HTML, CSS, & JavaScript.pdf",
+    "priority": 3,
+    "featured": false
+  },
+  {
+    "title": "Introduction to Java",
+    "description": "Beginner-friendly Java programming course covering core concepts, syntax, and fundamental programming principles.",
+    "category": "Course",
+    "file": "course/Introduction to Java.pdf",
+    "priority": 3,
+    "featured": false
+  },
+  {
+    "title": "ACM TCET Code",
+    "description": "Participated in ACM TCET coding competition, demonstrating problem-solving skills and algorithmic thinking.",
+    "category": "Participation",
+    "file": "participation/ACM TCET Code.pdf",
+    "priority": 1,
+    "featured": false
+  },
+  {
+    "title": "AlgoQuiz – DSA MCQ Faceoff of CodeClash 2025",
+    "description": "Participated in data structures and algorithms quiz competition, testing theoretical knowledge and problem-solving abilities.",
+    "category": "Participation",
+    "file": "participation/AlgoQuiz – DSA MCQ Faceoff of CodeClash 2025.pdf",
+    "priority": 1,
+    "featured": false
+  },
+  {
+    "title": "CodeClash 2025",
+    "description": "Participated in CodeClash 2025 programming competition, showcasing coding skills and competitive programming abilities.",
+    "category": "Participation",
+    "file": "participation/codeclash 2025.pdf",
+    "priority": 1,
+    "featured": false
+  },
+  {
+    "title": "CodeFt 5.0",
+    "description": "Participated in CodeFt 5.0 hackathon, demonstrating teamwork, innovation, and technical skills in software development.",
+    "category": "Participation",
+    "file": "participation/codeft 5.0.pdf",
+    "priority": 1,
+    "featured": false
+  },
+  {
+    "title": "NASA Space Apps Challenge",
+    "description": "Participated in NASA Space Apps Challenge, working on space-related challenges and developing innovative solutions.",
+    "category": "Participation",
+    "file": "participation/NASA Space Apps Challenge.pdf",
+    "priority": 1,
+    "featured": false
+  },
+  {
+    "title": "Online Round of CSS Battle",
+    "description": "Participated in CSS Battle online competition, demonstrating CSS skills and creative problem-solving in web design.",
+    "category": "Participation",
+    "file": "participation/Online Round of CSS Battle.pdf",
+    "priority": 1,
+    "featured": false
+  },
+  {
+    "title": "Quiz Round (on Unstop) of Placement Apti",
+    "description": "Participated in placement aptitude quiz on Unstop platform, testing analytical and reasoning abilities.",
+    "category": "Participation",
+    "file": "participation/Quiz Round (on Unstop) of Placement Apti.pdf",
+    "priority": 1,
+    "featured": false
+  }
+]

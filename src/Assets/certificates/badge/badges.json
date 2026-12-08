@@ -1,0 +1,156 @@
+[
+  {
+    "title": "Knowledge Badge - Advanced Techniques with Apache Spark Declarative Pipelines",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - Advanced Techniques with Apache Spark Declarative Pipelines.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Knowledge Badge - AI/BI for Data Analysts",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - AI_BI for Data Analysts.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Knowledge Badge - Answering Business Questions with Databricks Genie",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - Answering Business Questions with Databricks Genie.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Knowledge Badge - Automated Deployment with Declarative Automation Bundles",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - Automated Deployment with Declarative Automation Bundles.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Knowledge Badge - Build Data Pipelines with Apache Spark Declarative Pipelines",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - Build Data Pipelines with Apache Spark Declarative Pipelines.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Knowledge Badge - Building Persistent Memory for AI Agents with Lakebase on Databricks",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - Building Persistent Memory for AI Agents with Lakebase on Databricks.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Knowledge Badge - Building Reliable Conversational Agents with Genie",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - Building Reliable Conversational Agents with Genie.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Knowledge Badge - Data Ingestion with Lakeflow Connect",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - Data Ingestion with Lakeflow Connect.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Knowledge Badge - Databricks Data Privacy",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - Databricks Data Privacy.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Knowledge Badge - Databricks Performance Optimization",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - Databricks Performance Optimization.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Knowledge Badge - Deploy Workloads with Lakeflow Jobs",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - Deploy Workloads with Lakeflow Jobs.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Knowledge Badge - DevOps Essentials for Data Engineering",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - DevOps Essentials for Data Engineering.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Knowledge Badge - Get Started with Lakebase",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - Get Started with Lakebase.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Knowledge Badge - Lakebase App Integration and Management",
+    "issuer": "Databricks",
+    "image": "Knowledge Badge - Lakebase App Integration and Management.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Partner Training - Genie at Partner Tech Summit FY27",
+    "issuer": "Databricks",
+    "image": "Partner Training - Genie at Partner Tech Summit FY27.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Partner Training - Genie Code Foundations",
+    "issuer": "Databricks",
+    "image": "Partner Training - Genie Code Foundations.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Partner Training - Genie One & Genie Agents Foundations",
+    "issuer": "Databricks",
+    "image": "Partner Training - Genie One & Genie Agents Foundations.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Partner Training - Genie Ontology From Fundamentals to Jumpstart",
+    "issuer": "Databricks",
+    "image": "Partner Training - Genie Ontology From Fundamentals to Jumpstart.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Partner Training - Lakebase & Apps Go-to-Market Badge",
+    "issuer": "Databricks",
+    "image": "Partner Training - Lakebase & Apps Go-to-Market Badge.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Partner Training - Lakebase for Enterprise Architects",
+    "issuer": "Databricks",
+    "image": "Partner Training - Lakebase for Enterprise Architects.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Partner Training - Selling Genie",
+    "issuer": "Databricks",
+    "image": "Partner Training - Selling Genie.png",
+    "link": "",
+    "priority": 2
+  },
+  {
+    "title": "Partner Training - Selling Lakebase",
+    "issuer": "Databricks",
+    "image": "Partner Training - Selling Lakebase.png",
+    "link": "",
+    "priority": 2
+  }
+]
