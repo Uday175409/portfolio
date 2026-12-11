@@ -1,0 +1,86 @@
+[
+  {
+    "id": "news-website",
+    "title": "News Website",
+    "category": "Full Stack",
+    "stack": ["React", "Node.js", "Express", "MongoDB"],
+    "description": "Full-stack MERN news platform with React + Node.js, featuring JWT authentication, role-based protected routes, nested comments, reading analytics dashboard, gamification with badges and streaks, and performance optimizations with code splitting.",
+    "image": "newsWebsite.png",
+    "ghLink": "https://github.com/uday-0408/newswebsite",
+    "demoLink": "https://news-app-front-end-delta.vercel.app/",
+    "isBlog": false,
+    "featured": true
+  },
+  {
+    "id": "browser-compiler",
+    "title": "BrowserCompiler",
+    "category": "Systems & AI",
+    "stack": ["Django", "FastAPI", "Docker", "Monaco Editor"],
+    "description": "Multi-language online code execution platform with Monaco editor, supporting Python, C, C++, and Java. Features secure sandboxed execution using Docker, FastAPI-based execution microservice, problem management, and automated test-case validation with submission history tracking.",
+    "image": "browsercompiler.png",
+    "ghLink": "https://github.com/Uday175409/BrowserCompiler",
+    "demoLink": "https://browsercompiler-1.onrender.com/",
+    "isBlog": false,
+    "featured": true
+  },
+  {
+    "id": "job-connect",
+    "title": "Job Connect - Full Stack Job Portal",
+    "category": "Full Stack",
+    "stack": ["MERN", "Django REST", "Redux Toolkit", "Cloudinary"],
+    "description": "Modern MERN job portal connecting students with recruiters. Features role-based JWT authentication, company/job management, one-click applications, resume uploads via Cloudinary, Redux Toolkit state management, and recruiter dashboard for managing applicants.",
+    "image": "jobPortal.png",
+    "ghLink": "https://github.com/uday-0408/JP",
+    "demoLink": "",
+    "isBlog": false,
+    "featured": true
+  },
+  {
+    "id": "ai-chatbot",
+    "title": "AI Chatbot Application",
+    "category": "Systems & AI",
+    "stack": ["LLMs", "REST APIs", "React", "Session Memory"],
+    "description": "AI-powered chatbot system leveraging Large Language Models (LLMs) for intelligent, context-aware conversations. Includes prompt handling, session-based memory management, and seamless frontend-backend communication via REST APIs. Demonstrates LLM integration, conversational state management, asynchronous request handling, and scalable full-stack architecture for real-world AI applications.",
+    "image": "chatbot.png",
+    "ghLink": "https://github.com/Uday175409/chatbot",
+    "demoLink": "https://frontend-chatbot-rust.vercel.app/",
+    "isBlog": false,
+    "featured": false
+  },
+  {
+    "id": "recipe-finder",
+    "title": "Recipe Finder",
+    "category": "Full Stack",
+    "stack": ["React", "Node.js", "Spoonacular API"],
+    "description": "Quick searchable recipe discovery app that helps users find recipes by ingredient, cuisine, or dietary preference. Features search functionality, dietary filters (vegetarian, vegan, gluten-free), recipe details with nutrition info, and favorite recipes management.",
+    "image": "recipyFinder.png",
+    "ghLink": "https://github.com/uday-0408/Recipe_finder",
+    "demoLink": "https://recipe-finder-frontend-sooty.vercel.app/",
+    "isBlog": false,
+    "featured": false
+  },
+  {
+    "id": "gadgethub",
+    "title": "GadgetHub E-Commerce",
+    "category": "Frontend",
+    "stack": ["HTML", "CSS", "JavaScript", "Responsive UI"],
+    "description": "Responsive static e-commerce site showcasing product listings and details with modern UI components. Features client-side filtering, interactive product cards, mobile-first design, and enhanced accessibility practices for optimal browsing experience.",
+    "image": "gadgethub.png",
+    "ghLink": "https://github.com/uday-0408/GadgetHub",
+    "demoLink": "https://uday-0408.github.io/GadgetHub/",
+    "isBlog": false,
+    "featured": false
+  },
+  {
+    "id": "car-dealership",
+    "title": "Car Dealership Website",
+    "category": "Frontend",
+    "stack": ["HTML", "CSS", "JavaScript", "Grid Layout"],
+    "description": "Static showroom website featuring car inventory with search/filter functionality and detailed vehicle pages. Demonstrates responsive grid systems, accessible markup, cross-device compatibility, and production-like frontend development practices.",
+    "image": "carDealership.png",
+    "ghLink": "https://github.com/uday-0408/Car-dealership",
+    "demoLink": "",
+    "isBlog": false,
+    "featured": false
+  }
+]

@@ -1,8 +1,11 @@
 import React, { useState } from "react";
-import Card from "react-bootstrap/Card";
-import Button from "react-bootstrap/Button";
-import { BsDownload, BsAward, BsBoxArrowUpRight, BsStarFill } from "react-icons/bs";
-import { AiOutlineEye } from "react-icons/ai";
+import {
+  BsDownload,
+  BsAward,
+  BsBoxArrowUpRight,
+  BsStarFill,
+  BsEye,
+} from "react-icons/bs";
 
 function CertificateCard(props) {
   const [imageError, setImageError] = useState(false);
@@ -11,150 +14,190 @@ function CertificateCard(props) {
     props.category === "Course" ||
     props.category === "Participation";
   const isBadge = props.category === "Badge";
+  const primaryDocumentUrl = props.certificatePath || props.verifyLink;
+
+  const openDocument = () => {
+    if (isPdfOrFileCertificate && primaryDocumentUrl) {
+      window.open(primaryDocumentUrl, "_blank", "noopener,noreferrer");
+    } else if (isBadge && props.badgeLink) {
+      window.open(props.badgeLink, "_blank", "noopener,noreferrer");
+    }
+  };
 
   return (
-    <Card
-      className={`project-card-view${
-        props.featured ? " featured-certificate-card" : ""
+    <article
+      className={`studio-card${
+        props.featured ? " studio-card--featured" : ""
       }`}
     >
       {isPdfOrFileCertificate && (
         <div
-          className="certificate-preview"
-          onClick={() => window.open(props.certificatePath, "_blank")}
+          className="studio-card__media studio-card__media--clickable"
+          onClick={openDocument}
         >
-          {props.isImage ? (
-            <img
-              src={props.certificatePath}
-              alt={props.title}
-              style={{
-                width: "100%",
-                height: "200px",
-                objectFit: "cover",
-                borderRadius: "10px 10px 0 0",
-              }}
-            />
+          {props.certificatePath ? (
+            props.isImage ? (
+              <img
+                src={props.certificatePath}
+                alt={props.title}
+                loading="lazy"
+                width="640"
+                height="400"
+                className="studio-card__img"
+              />
+            ) : (
+              <iframe
+                src={props.certificatePath}
+                title={props.title}
+                className="studio-card__iframe"
+              />
+            )
           ) : (
-            <iframe
-              src={props.certificatePath}
-              title={props.title}
-              style={{
-                width: "100%",
-                height: "200px",
-                border: "none",
-                borderRadius: "10px 10px 0 0",
-                pointerEvents: "none",
-              }}
-            />
+            <div className="badge-placeholder">
+              <BsAward
+                className="badge-placeholder__icon"
+                aria-hidden="true"
+              />
+              {props.issuer && (
+                <span className="studio-chip studio-chip--emerald">
+                  {props.issuer}
+                </span>
+              )}
+            </div>
           )}
-          <div className="preview-overlay">
-            <AiOutlineEye size={24} color="white" />
-            <span>Click to view full certificate</span>
+          <div className="studio-card__overlay">
+            <BsEye size={20} aria-hidden="true" />
+            <span>Open full certificate</span>
           </div>
         </div>
       )}
 
       {isBadge && (
         <div
-          className="certificate-preview badge-preview-container"
-          onClick={() =>
-            window.open(props.badgeLink, "_blank", "noopener,noreferrer")
-          }
+          className="studio-card__media studio-card__media--contain studio-card__media--clickable"
+          onClick={openDocument}
         >
           {props.badgeImage && !imageError ? (
             <img
               src={props.badgeImage}
               alt={props.title}
-              className="badge-preview-image"
+              loading="lazy"
+              width="240"
+              height="240"
+              className="studio-card__img"
               onError={() => setImageError(true)}
             />
           ) : (
-            <div className="badge-icon-wrapper">
-              <div className="badge-emblem-ring">
-                <BsAward className="badge-emblem-icon" />
-              </div>
+            <div className="badge-placeholder">
+              <BsAward
+                className="badge-placeholder__icon"
+                aria-hidden="true"
+              />
               {props.issuer && (
-                <span className="badge-issuer-pill">{props.issuer}</span>
+                <span className="studio-chip studio-chip--emerald">
+                  {props.issuer}
+                </span>
               )}
             </div>
           )}
-          <div className="preview-overlay">
-            <BsBoxArrowUpRight size={22} color="white" />
-            <span>Click to verify badge</span>
+          <div className="studio-card__overlay">
+            <BsBoxArrowUpRight size={18} aria-hidden="true" />
+            <span>View badge</span>
           </div>
         </div>
       )}
 
-      <Card.Body className="d-flex flex-column">
-        {props.featured && (
-          <div className="certificate-highlight-wrapper">
-            <span className="certificate-highlight-badge">
-              <BsStarFill className="me-1" />
-              {props.highlightLabel || "Featured Certification"}
+      <div className="studio-card__body">
+        <div className="chip-row chip-row--single">
+          <span className="studio-chip studio-chip--emerald">
+            {props.category}
+          </span>
+          {props.featured && (
+            <span className="studio-chip studio-chip--warm">
+              <BsStarFill size={11} aria-hidden="true" />
+              <span>{props.highlightLabel || "Featured Certification"}</span>
             </span>
-          </div>
-        )}
+          )}
+        </div>
 
-        <Card.Title style={{ color: "#cd5ff8", fontSize: "1.3em" }}>
+        <h3 className="studio-card__title studio-card__title--uniform">
           {props.title}
-        </Card.Title>
-        <Card.Text style={{ textAlign: "justify", color: "white", flexGrow: 1 }}>
+        </h3>
+        <p className="studio-card__desc studio-card__desc--clamped">
           {props.description}
-        </Card.Text>
+        </p>
 
-        {(props.issuer || props.date) && (
-          <Card.Text className="certificate-meta">
-            {props.issuer && <span>{props.issuer}</span>}
-            {props.issuer && props.date && <span> • </span>}
-            {props.date && <span>{props.date}</span>}
-          </Card.Text>
-        )}
+        <div className="studio-card__footer">
+          {(props.issuer || props.date) && (
+            <div className="studio-card__meta-row">
+              {props.issuer && (
+                <span className="studio-card__meta-text">{props.issuer}</span>
+              )}
+              {props.date && (
+                <span className="studio-card__meta-text">{props.date}</span>
+              )}
+            </div>
+          )}
 
-        <Card.Text style={{ color: "#b83dba", fontSize: "0.9em" }}>
-          <strong>Category:</strong> {props.category}
-        </Card.Text>
+          {isPdfOrFileCertificate && (
+            <div className="studio-card__actions">
+              {props.certificatePath && (
+                <>
+                  <a
+                    href={props.certificatePath}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-studio btn-studio--compact btn-studio--primary"
+                  >
+                    <BsEye size={14} aria-hidden="true" />
+                    <span>View</span>
+                  </a>
 
-        {isPdfOrFileCertificate && (
-          <div className="certificate-buttons">
-            <Button
-              variant="primary"
-              href={props.certificatePath}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ marginRight: "10px" }}
-            >
-              <AiOutlineEye /> &nbsp;
-              View
-            </Button>
+                  <a
+                    href={props.certificatePath}
+                    download={props.title}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-studio btn-studio--compact"
+                  >
+                    <BsDownload size={14} aria-hidden="true" />
+                    <span>Download</span>
+                  </a>
+                </>
+              )}
 
-            <Button
-              variant="success"
-              href={props.certificatePath}
-              download={props.title}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <BsDownload /> &nbsp;
-              Download
-            </Button>
-          </div>
-        )}
+              {props.verifyLink && (
+                <a
+                  href={props.verifyLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`btn-studio btn-studio--compact${
+                    props.certificatePath ? "" : " btn-studio--primary"
+                  }`}
+                >
+                  <BsBoxArrowUpRight size={13} aria-hidden="true" />
+                  <span>Verify</span>
+                </a>
+              )}
+            </div>
+          )}
 
-        {isBadge && (
-          <div className="certificate-buttons">
-            <Button
-              variant="primary"
-              href={props.badgeLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <BsBoxArrowUpRight /> &nbsp;
-              View Badge
-            </Button>
-          </div>
-        )}
-      </Card.Body>
-    </Card>
+          {isBadge && (
+            <div className="studio-card__actions">
+              <a
+                href={props.badgeLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-studio btn-studio--compact btn-studio--primary"
+              >
+                <BsBoxArrowUpRight size={13} aria-hidden="true" />
+                <span>View badge</span>
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }
 

@@ -1,118 +1,120 @@
-import React, { useState } from "react";
-import Navbar from "react-bootstrap/Navbar";
-import Nav from "react-bootstrap/Nav";
-import Container from "react-bootstrap/Container";
-import logo from "../Assets/logo.png";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, NavLink } from "react-router-dom";
 import {
-  AiOutlineHome,
-  AiOutlineFundProjectionScreen,
-  AiOutlineUser,
-} from "react-icons/ai";
+  BsHouse,
+  BsPerson,
+  BsCodeSlash,
+  BsAward,
+  BsMortarboard,
+  BsFileEarmarkText,
+  BsList,
+  BsX,
+  BsSun,
+  BsMoonStars,
+} from "react-icons/bs";
 
-import { CgFileDocument } from "react-icons/cg";
-import { MdCardMembership } from "react-icons/md";
-import { ImBooks } from "react-icons/im";
+const NAV_ITEMS = [
+  { to: "/", label: "Home", icon: BsHouse, end: true },
+  { to: "/about", label: "About", icon: BsPerson },
+  { to: "/project", label: "Projects", icon: BsCodeSlash },
+  { to: "/certificates", label: "Certificates", icon: BsAward },
+  { to: "/academic", label: "Academic", icon: BsMortarboard },
+  { to: "/resume", label: "Resume", icon: BsFileEarmarkText },
+];
 
-function NavBar() {
-  const [expand, updateExpanded] = useState(false);
-  const [navColour, updateNavbar] = useState(false);
+function NavBar({ theme, onToggleTheme }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const isDark = theme === "dark";
 
-  function scrollHandler() {
-    if (window.scrollY >= 20) {
-      updateNavbar(true);
-    } else {
-      updateNavbar(false);
-    }
-  }
-
-  window.addEventListener("scroll", scrollHandler);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY >= 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <Navbar
-      expanded={expand}
-      fixed="top"
-      expand="md"
-      className={navColour ? "sticky" : "navbar"}
-    >
-      <Container>
-        <Navbar.Brand href="/" className="d-flex">
-          <img src={logo} className="img-fluid logo" alt="brand" />
-        </Navbar.Brand>
-        <Navbar.Toggle
-          aria-controls="responsive-navbar-nav"
-          onClick={() => {
-            updateExpanded(expand ? false : "expanded");
-          }}
+    <header className={`site-nav${scrolled ? " site-nav--scrolled" : ""}`}>
+      <div className="container site-nav__inner">
+        <Link
+          to="/"
+          className="site-nav__brand"
+          aria-label="Uday Chauhan home"
+          onClick={() => setMenuOpen(false)}
         >
-          <span></span>
-          <span></span>
-          <span></span>
-        </Navbar.Toggle>
-        <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="ms-auto" defaultActiveKey="#home">
-            <Nav.Item>
-              <Nav.Link as={Link} to="/" onClick={() => updateExpanded(false)}>
-                <AiOutlineHome style={{ marginBottom: "2px" }} /> Home
-              </Nav.Link>
-            </Nav.Item>
+          <span className="site-nav__monogram" aria-hidden="true">
+            UC
+          </span>
+          <span>Uday Chauhan</span>
+        </Link>
 
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/about"
-                onClick={() => updateExpanded(false)}
-              >
-                <AiOutlineUser style={{ marginBottom: "2px" }} /> About
-              </Nav.Link>
-            </Nav.Item>
+        <div className="site-nav__controls">
+          <nav aria-label="Primary navigation">
+            <ul
+              id="primary-navigation"
+              className={`site-nav__links${
+                menuOpen ? " site-nav__links--open" : ""
+              }`}
+            >
+              {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+                <li key={to}>
+                  <NavLink
+                    to={to}
+                    end={end}
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) =>
+                      `site-nav__link${isActive ? " site-nav__link--active" : ""}`
+                    }
+                  >
+                    <Icon size={15} aria-hidden="true" />
+                    <span>{label}</span>
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/project"
-                onClick={() => updateExpanded(false)}
-              >
-                <AiOutlineFundProjectionScreen
-                  style={{ marginBottom: "2px" }}
-                />{" "}
-                Projects
-              </Nav.Link>
-            </Nav.Item>
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={onToggleTheme}
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            aria-pressed={isDark}
+            title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+          >
+            {isDark ? (
+              <>
+                <BsSun size={15} aria-hidden="true" />
+                <span>Light</span>
+              </>
+            ) : (
+              <>
+                <BsMoonStars size={14} aria-hidden="true" />
+                <span>Dark</span>
+              </>
+            )}
+          </button>
 
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/certificates"
-                onClick={() => updateExpanded(false)}
-              >
-                <MdCardMembership style={{ marginBottom: "2px" }} /> Certificates
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/academic"
-                onClick={() => updateExpanded(false)}
-              >
-                <ImBooks style={{ marginBottom: "2px" }} /> Academic
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/resume"
-                onClick={() => updateExpanded(false)}
-              >
-                <CgFileDocument style={{ marginBottom: "2px" }} /> Resume
-              </Nav.Link>
-            </Nav.Item>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+          <button
+            type="button"
+            className="site-nav__toggle"
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? (
+              <BsX size={22} aria-hidden="true" />
+            ) : (
+              <BsList size={22} aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </div>
+    </header>
   );
 }
 

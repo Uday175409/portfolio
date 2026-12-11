@@ -5,30 +5,44 @@
   <meta charset="utf-8" />
   <link rel="icon" href="%PUBLIC_URL%/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="description" content="Web site created using create-react-app" />
+  <meta name="theme-color" content="#111817" />
   <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-  <title>Uday Chauhan | Portfolio</title>
+  <title>Uday Chauhan — Data Engineer &amp; Full Stack Developer</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
   <meta name="description"
-    content="Portfolio website of Uday Ramkyash Chauhan - Computer Engineering Student at LJIET specializing in Full Stack Development">
+    content="Portfolio of Uday Ramkyash Chauhan — Data Engineer Intern at Kenexai and Computer Engineering student at LJIET building data pipelines and full-stack applications." />
 
-  <!-- Google / Search Engine Tags -->
-  <meta itemprop="name" content="Uday Chauhan | Portfolio">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <meta itemprop="name" content="Uday Chauhan — Data Engineer & Full Stack Developer" />
   <meta itemprop="description"
-    content="Portfolio website of Uday Ramkyash Chauhan - Computer Engineering Student at LJIET specializing in Full Stack Development">
+    content="Portfolio of Uday Ramkyash Chauhan — Data Engineer Intern at Kenexai and Computer Engineering student at LJIET." />
 
-  <!-- Facebook Meta Tags -->
-  <meta property="og:url" content="">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Uday Chauhan | Portfolio">
+  <meta property="og:url" content="" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Uday Chauhan — Data Engineer & Full Stack Developer" />
   <meta property="og:description"
-    content="Portfolio website of Uday Ramkyash Chauhan - Computer Engineering Student at LJIET specializing in Full Stack Development">
+    content="Portfolio of Uday Ramkyash Chauhan — Data Engineer Intern at Kenexai and Computer Engineering student at LJIET." />
 
-  <!-- Twitter Meta Tags -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Uday Chauhan | Portfolio">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Uday Chauhan — Data Engineer & Full Stack Developer" />
   <meta name="twitter:description"
-    content="Portfolio website of Uday Ramkyash Chauhan - Computer Engineering Student at LJIET specializing in Full Stack Development">
+    content="Portfolio of Uday Ramkyash Chauhan — Data Engineer Intern at Kenexai and Computer Engineering student at LJIET." />
 </head>
 
 <body>

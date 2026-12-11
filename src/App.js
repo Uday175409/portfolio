@@ -1,50 +1,91 @@
-import React, { useState, useEffect } from "react";
-import Preloader from "../src/components/Pre";
-import Navbar from "./components/Navbar";
-import Home from "./components/Home/Home";
-import About from "./components/About/About";
-import Projects from "./components/Projects/Projects";
-import Certificates from "./components/Certificates/Certificates";
-import Academic from "./components/Academic/Academic";
-import Footer from "./components/Footer";
-import Resume from "./components/Resume/ResumeNew";
+import React, { Suspense, lazy, useState, useEffect } from "react";
 import {
   BrowserRouter as Router,
   Route,
   Routes,
-  Navigate
+  Navigate,
 } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
-import "./style.css";
-import "./App.css";
+import Home from "./components/Home/Home";
 import "bootstrap/dist/css/bootstrap.min.css";
+import "./style.css";
+
+const About = lazy(() => import("./components/About/About"));
+const Projects = lazy(() => import("./components/Projects/Projects"));
+const Certificates = lazy(() => import("./components/Certificates/Certificates"));
+const Academic = lazy(() => import("./components/Academic/Academic"));
+const Resume = lazy(() => import("./components/Resume/ResumeNew"));
+
+function getInitialTheme() {
+  if (typeof document !== "undefined") {
+    const preset = document.documentElement.dataset.theme;
+    if (preset === "dark" || preset === "light") {
+      return preset;
+    }
+  }
+  if (typeof window !== "undefined") {
+    try {
+      const saved = window.localStorage.getItem("portfolio-theme");
+      if (saved === "dark" || saved === "light") {
+        return saved;
+      }
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+    } catch {
+      // Ignore storage access restrictions
+    }
+  }
+  return "light";
+}
+
+function RouteFallback() {
+  return (
+    <div className="container page-section">
+      <p className="lead">Loading section…</p>
+    </div>
+  );
+}
 
 function App() {
-  const [load, upadateLoad] = useState(true);
+  const [theme, setTheme] = useState(getInitialTheme);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      upadateLoad(false);
-    }, 1200);
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      // Ignore storage access restrictions
+    }
+  }, [theme]);
 
-    return () => clearTimeout(timer);
-  }, []);
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
 
   return (
     <Router>
-      <Preloader load={load} />
-      <div className="App" id={load ? "no-scroll" : "scroll"}>
-        <Navbar />
+      <div className="portfolio-app">
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
+        <Navbar theme={theme} onToggleTheme={toggleTheme} />
         <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/project" element={<Projects />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/certificates" element={<Certificates />} />
-          <Route path="/academic" element={<Academic />} />
-          <Route path="/resume" element={<Resume />} />
-          <Route path="*" element={<Navigate to="/"/>} />
-        </Routes>
+        <main id="main-content" className="portfolio-main">
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/project" element={<Projects />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/certificates" element={<Certificates />} />
+              <Route path="/academic" element={<Academic />} />
+              <Route path="/resume" element={<Resume />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </main>
         <Footer />
       </div>
     </Router>

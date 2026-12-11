@@ -1,55 +1,60 @@
 import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
-import Particle from "../Particle";
-import Github from "./Github";
+import AboutCard from "./AboutCard";
 import Techstack from "./Techstack";
-import Aboutcard from "./AboutCard";
-import laptopImg from "../../Assets/about.png";
 import Toolstack from "./Toolstack";
+import Github from "./Github";
+import laptopImg from "../../Assets/about.png";
 
 function About() {
   return (
     <>
-      {" "}
-      <Particle />
-      <Container fluid className="about-section">
-        <Container>
-          <Row style={{ justifyContent: "center", padding: "10px" }}>
-            <Col
-              md={7}
-              style={{
-                justifyContent: "center",
-                paddingTop: "30px",
-                paddingBottom: "50px",
-              }}
-            >
-              <h1 style={{ fontSize: "2.1em", paddingBottom: "20px" }}>
-                Know Who <strong className="purple">I'M</strong>
-              </h1>
-              <Aboutcard />
-            </Col>
-            <Col
-              md={5}
-              style={{ paddingTop: "120px", paddingBottom: "50px" }}
-              className="about-img"
-            >
-              <img src={laptopImg} alt="about" className="img-fluid" />
-            </Col>
-          </Row>
-          <h1 className="project-heading">
-            Professional <strong className="purple">Skillset </strong>
-          </h1>
+      <section className="page-section">
+        <div className="container intro-split">
+          <div className="motion-enter">
+            <h1 style={{ marginBottom: "var(--space-lg)" }}>About me</h1>
+            <AboutCard />
+          </div>
+          <div className="intro-split__card motion-enter motion-delay-1">
+            <img
+              src={laptopImg}
+              alt="Developer workstation"
+              width="320"
+              height="240"
+            />
+          </div>
+        </div>
+      </section>
 
+      <section className="page-section--sand">
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <h2>Professional skillset</h2>
+              <p
+                className="section-header__lead"
+                style={{ marginTop: "var(--space-sm)" }}
+              >
+                Languages, full-stack frameworks, data engineering platforms,
+                and databases I work with.
+              </p>
+            </div>
+          </div>
           <Techstack />
+        </div>
+      </section>
 
-          <h1 className="project-heading">
-            <strong className="purple">Tools</strong> I use
-          </h1>
+      <section className="page-section">
+        <div className="container">
+          <h2 style={{ marginBottom: "var(--space-xl)" }}>Tools I use</h2>
           <Toolstack />
+        </div>
+      </section>
 
+      <section className="page-section--sand">
+        <div className="container">
           <Github />
-        </Container>
-      </Container>
+        </div>
+      </section>
     </>
   );
 }

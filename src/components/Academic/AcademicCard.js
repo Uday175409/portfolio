@@ -1,70 +1,90 @@
 import React, { useState } from "react";
-import Card from "react-bootstrap/Card";
 import Modal from "react-bootstrap/Modal";
-import { ImBooks } from "react-icons/im";
-import { BsEye } from "react-icons/bs";
+import { BsEye, BsMortarboard } from "react-icons/bs";
 
 function AcademicCard(props) {
   const [show, setShow] = useState(false);
-
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
+  const [imageError, setImageError] = useState(false);
 
   return (
     <>
-      <Card className="academic-card-view">
-        <div className="academic-image-container" onClick={handleShow}>
-          <img 
-            src={props.image} 
-            alt={props.title}
-            className="academic-result-image"
-            onError={(e) => {
-              e.target.style.display = 'none';
-              e.target.nextSibling.style.display = 'flex';
-            }}
-          />
-          <div className="academic-placeholder" style={{display: 'none'}}>
-            <ImBooks style={{ fontSize: "3em", color: "#c770f0", marginBottom: "10px" }} />
-            <p>Result Image</p>
-            <small>Click to view</small>
-          </div>
-          <div className="academic-overlay">
-            <BsEye style={{ fontSize: "2em" }} />
-            <span>View Result</span>
+      <article className="studio-card">
+        <div
+          className="studio-card__media studio-card__media--clickable"
+          onClick={() => setShow(true)}
+        >
+          {props.image && !imageError ? (
+            <img
+              src={props.image}
+              alt={props.title}
+              loading="lazy"
+              width="640"
+              height="400"
+              className="studio-card__img"
+              onError={() => setImageError(true)}
+            />
+          ) : (
+            <div className="badge-placeholder">
+              <BsMortarboard
+                className="badge-placeholder__icon"
+                aria-hidden="true"
+              />
+              <span>Result image</span>
+            </div>
+          )}
+          <div className="studio-card__overlay">
+            <BsEye size={20} aria-hidden="true" />
+            <span>View marksheet</span>
           </div>
         </div>
-        <Card.Body>
-          <Card.Title className="purple">{props.title}</Card.Title>
-          <Card.Subtitle className="mb-2 text-muted">{props.year}</Card.Subtitle>
-          <Card.Text style={{ textAlign: "center" }}>
-            {props.description}
-          </Card.Text>
-          <div className="academic-score">
-            <span className="score-label">{props.scoreType}:</span>
-            <span className="score-value">{props.score}</span>
-          </div>
-        </Card.Body>
-      </Card>
 
-      <Modal show={show} onHide={handleClose} size="lg" centered>
+        <div className="studio-card__body">
+          <div className="academic-card__header">
+            <h3 className="studio-card__title">{props.title}</h3>
+            <span className="studio-chip studio-chip--emerald">
+              {props.year}
+            </span>
+          </div>
+
+          <p className="studio-card__desc">{props.description}</p>
+
+          <div className="studio-card__footer">
+            <div className="academic-score">
+              <span className="academic-score__label">{props.scoreType}</span>
+              <span className="academic-score__value">{props.score}</span>
+            </div>
+
+            <div className="studio-card__actions">
+              <button
+                type="button"
+                onClick={() => setShow(true)}
+                className="btn-studio btn-studio--compact"
+              >
+                <BsEye size={14} aria-hidden="true" />
+                <span>Inspect result</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <Modal show={show} onHide={() => setShow(false)} size="lg" centered>
         <Modal.Header closeButton>
           <Modal.Title>{props.title}</Modal.Title>
         </Modal.Header>
         <Modal.Body className="text-center">
-          <img 
-            src={props.image} 
-            alt={props.title}
-            className="modal-result-image"
-            onError={(e) => {
-              e.target.style.display = 'none';
-              e.target.nextSibling.style.display = 'block';
-            }}
-          />
-          <div style={{display: 'none'}}>
-            <ImBooks style={{ fontSize: "4em", color: "#c770f0", marginBottom: "20px" }} />
-            <p>Result image not available</p>
-            <small>Please add your result image to: src/Assets/Academic/</small>
-          </div>
+          {props.image && !imageError ? (
+            <img
+              src={props.image}
+              alt={props.title}
+              className="modal-result-image"
+              onError={() => setImageError(true)}
+            />
+          ) : (
+            <div className="empty-state">
+              <p>Result image is not available.</p>
+            </div>
+          )}
         </Modal.Body>
       </Modal>
     </>

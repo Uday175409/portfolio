@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Exploratory Data Analysis for Machine Learning",
+    "description": "Comprehensive course covering data exploration techniques, statistical analysis, and data visualization methods for machine learning projects.",
+    "category": "Course",
+    "file": "Exploratory Data Analysis for Machine Learning.pdf",
+    "link": "https://www.coursera.org/account/accomplishments/verify/C6AD1RW0CV87",
+    "priority": 300,
+    "featured": false
+  },
+  {
+    "title": "Inheritance and Data Structures in Java",
+    "description": "Advanced Java programming course focusing on object-oriented programming concepts, inheritance principles, and data structure implementations.",
+    "category": "Course",
+    "file": "Inheritance and Data Structures in Java.pdf",
+    "link": "https://www.coursera.org/account/accomplishments/verify/TXANA3SEHPY7",
+    "priority": 300,
+    "featured": false
+  },
+  {
+    "title": "Introduction to HTML, CSS, & JavaScript",
+    "description": "Foundational web development course covering frontend technologies including HTML markup, CSS styling, and JavaScript programming.",
+    "category": "Course",
+    "file": "Introduction to HTML, CSS, & JavaScript.pdf",
+    "link": "https://www.coursera.org/account/accomplishments/verify/TXANA3SEHPY7",
+    "priority": 300,
+    "featured": false
+  },
+  {
+    "title": "Introduction to Java",
+    "description": "Beginner-friendly Java programming course covering core concepts, syntax, and fundamental programming principles.",
+    "category": "Course",
+    "file": "Introduction to Java.pdf",
+    "link": "https://www.coursera.org/account/accomplishments/verify/TXANA3SEHPY7",
+    "priority": 300,
+    "featured": false
+  }
+]

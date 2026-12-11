@@ -1,31 +1,40 @@
 # Certificates Configuration
 
-Update `certificates.json` in this folder to control the certificates shown on the Certificates page and their display order.
+Each category lives in its own folder with its own JSON list:
 
-## Example (Adding & Highlighting Databricks Certificate)
+- `professional/professional.json` (default `priority: 400`)
+- `course/courses.json` (default `priority: 300`)
+- `badge/badges.json` (default `priority: 200`)
+- `participation/participation.json` (default `priority: 100`)
 
-Place the PDF or image file inside `src/Assets/certificates/course/` (or `participation/`), then add an entry at the top of `certificates.json`:
+## Priority Scale (Higher Number = Shown First)
+
+Use multiples of 100 per tier (`400`, `300`, `200`, `100`) so you have room to fine-tune individual items (e.g., `410`, `350`, `220`, `150`). Items with the same priority keep their order in the JSON file.
+
+## Example Certificate Entry
 
 ```json
 {
   "title": "Databricks Certified Data Engineer Associate",
-  "description": "Industry certification validating core skills in Databricks Lakehouse, Apache Spark, Delta Lake, and production data pipelines.",
+  "description": "Industry certification validating core skills in the Databricks Lakehouse Platform.",
   "category": "Professional",
-  "file": "professional/Databricks associate.pdf",
+  "file": "Databricks associate.pdf",
   "issuer": "Databricks",
   "date": "October 16, 2026",
-  "priority": 4,
+  "link": "https://credentials.databricks.com/...",
+  "priority": 400,
   "featured": true,
   "highlightLabel": "Professional Certification"
 }
 ```
 
-## Fields
+### Fields
 - `title` (required): Certificate title.
 - `description` (required): Short description shown on the card.
 - `category` (required): `"Professional"`, `"Course"`, or `"Participation"`.
-- `file` (required): File path relative to `src/Assets/certificates/` (supports `.pdf`, `.png`, `.jpg`, `.jpeg`, `.webp`).
-- `priority` (optional): Higher numbers are shown first (e.g., `10` > `3` > `2` > `1`). Entries without a priority appear after prioritized items in JSON order.
-- `featured` (optional): Set `true` to highlight the card with a featured border and badge label.
-- `highlightLabel` (optional): Custom pill text when `featured` is `true` (defaults to `"Featured Certification"`).
+- `file` (optional if `link` is provided): Filename inside the category folder (supports `.pdf`, `.png`, `.jpg`, `.jpeg`, `.webp`).
+- `link` (optional): Public verification URL. When set, a **Verify** button appears beside **View** and **Download**.
+- `priority` (optional): Higher numbers are shown first (`400` > `300` > `200` > `100`).
+- `featured` (optional): Set `true` to highlight the card.
+- `highlightLabel` (optional): Custom pill text when `featured` is `true`.
 - `issuer` / `date` (optional): Metadata shown on the card.

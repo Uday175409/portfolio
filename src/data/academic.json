@@ -1,0 +1,66 @@
+[
+  {
+    "title": "College Semester 6",
+    "year": "2026",
+    "image": "sem6.png",
+    "description": "Sixth Semester Results",
+    "score": "8.77",
+    "scoreType": "SPI"
+  },
+  {
+    "title": "College Semester 5",
+    "year": "2026",
+    "image": "sem5.jpg",
+    "description": "Fifth Semester Results",
+    "score": "7.90",
+    "scoreType": "SPI"
+  },
+  {
+    "title": "College Semester 4",
+    "year": "2025",
+    "image": "sem4.jpeg",
+    "description": "Fourth Semester Results",
+    "score": "9.36",
+    "scoreType": "SPI"
+  },
+  {
+    "title": "College Semester 3",
+    "year": "2025",
+    "image": "sem3.jpeg",
+    "description": "Third Semester Results",
+    "score": "9.29",
+    "scoreType": "SPI"
+  },
+  {
+    "title": "College Semester 2",
+    "year": "2024",
+    "image": "sem2.jpeg",
+    "description": "Second Semester Results",
+    "score": "8.74",
+    "scoreType": "SPI"
+  },
+  {
+    "title": "College Semester 1",
+    "year": "2024",
+    "image": "sem1.jpeg",
+    "description": "First Semester Results",
+    "score": "8.83",
+    "scoreType": "SPI"
+  },
+  {
+    "title": "Class 12 Results",
+    "year": "2023",
+    "image": "class12.jpeg",
+    "description": "Higher Secondary Certificate",
+    "score": "93.42",
+    "scoreType": "Percentile"
+  },
+  {
+    "title": "Class 10 Results",
+    "year": "2021",
+    "image": "class10.jpeg",
+    "description": "Secondary School Certificate",
+    "score": "96.47",
+    "scoreType": "Percentile"
+  }
+]

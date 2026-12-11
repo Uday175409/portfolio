@@ -1,0 +1,65 @@
+[
+  {
+    "title": "ACM TCET Code",
+    "description": "Participated in ACM TCET coding competition, demonstrating problem-solving skills and algorithmic thinking.",
+    "category": "Participation",
+    "file": "ACM TCET Code.pdf",
+    "link": "",
+    "priority": 100,
+    "featured": false
+  },
+  {
+    "title": "AlgoQuiz – DSA MCQ Faceoff of CodeClash 2025",
+    "description": "Participated in data structures and algorithms quiz competition, testing theoretical knowledge and problem-solving abilities.",
+    "category": "Participation",
+    "file": "AlgoQuiz – DSA MCQ Faceoff of CodeClash 2025.pdf",
+    "link": "",
+    "priority": 100,
+    "featured": false
+  },
+  {
+    "title": "CodeClash 2025",
+    "description": "Participated in CodeClash 2025 programming competition, showcasing coding skills and competitive programming abilities.",
+    "category": "Participation",
+    "file": "codeclash 2025.pdf",
+    "link": "",
+    "priority": 100,
+    "featured": false
+  },
+  {
+    "title": "CodeFt 5.0",
+    "description": "Participated in CodeFt 5.0 hackathon, demonstrating teamwork, innovation, and technical skills in software development.",
+    "category": "Participation",
+    "file": "codeft 5.0.pdf",
+    "link": "",
+    "priority": 100,
+    "featured": false
+  },
+  {
+    "title": "NASA Space Apps Challenge",
+    "description": "Participated in NASA Space Apps Challenge, working on space-related challenges and developing innovative solutions.",
+    "category": "Participation",
+    "file": "NASA Space Apps Challenge.pdf",
+    "link": "",
+    "priority": 100,
+    "featured": false
+  },
+  {
+    "title": "Online Round of CSS Battle",
+    "description": "Participated in CSS Battle online competition, demonstrating CSS skills and creative problem-solving in web design.",
+    "category": "Participation",
+    "file": "Online Round of CSS Battle.pdf",
+    "link": "",
+    "priority": 100,
+    "featured": false
+  },
+  {
+    "title": "Quiz Round (on Unstop) of Placement Apti",
+    "description": "Participated in placement aptitude quiz on Unstop platform, testing analytical and reasoning abilities.",
+    "category": "Participation",
+    "file": "Quiz Round (on Unstop) of Placement Apti.pdf",
+    "link": "",
+    "priority": 100,
+    "featured": false
+  }
+]
