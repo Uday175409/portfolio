@@ -1,126 +1,76 @@
 import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import {
-  AiFillGithub,
-  AiOutlineTwitter,
-  AiFillInstagram,
-  AiFillHome,
-  AiFillProject,
-  AiFillInfoCircle,
-} from "react-icons/ai";
-import { FaLinkedinIn, FaCertificate, FaGraduationCap, FaFileAlt } from "react-icons/fa";
+import { BsGithub, BsTwitter, BsLinkedin, BsInstagram } from "react-icons/bs";
+import profile from "../data/profile.json";
+
+const SOCIAL_ICONS = {
+  github: BsGithub,
+  twitter: BsTwitter,
+  linkedin: BsLinkedin,
+  instagram: BsInstagram,
+};
+
+const FOOTER_LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/project", label: "Projects" },
+  { to: "/certificates", label: "Certificates" },
+  { to: "/academic", label: "Academic" },
+  { to: "/resume", label: "Resume" },
+];
 
 function Footer() {
   return (
-    <Container fluid className="footer">
-      <Row>
-        <Col md="8" className="footer-navigation">
-          <h4 style={{ color: "white", marginBottom: "20px", fontSize: "1.3em", textAlign: "left" }}>Quick Navigation</h4>
-          <Row>
-            <Col md="4">
-              <ul className="footer-nav-links">
-                <li>
-                  <Link to="/" style={{ color: "white", textDecoration: "none", display: "flex", alignItems: "center", marginBottom: "12px" }}>
-                    <AiFillHome style={{ marginRight: "10px", fontSize: "1.2em" }} />
-                    Home
-                  </Link>
+    <footer className="site-footer">
+      <div className="container">
+        <div className="site-footer__top">
+          <div>
+            <p className="site-footer__wordmark">{profile.name}</p>
+            <p
+              style={{
+                color: "var(--color-dark-muted)",
+                marginTop: "var(--space-xs)",
+              }}
+            >
+              {profile.headline}
+            </p>
+          </div>
+          <nav aria-label="Footer navigation">
+            <ul className="site-footer__nav">
+              {FOOTER_LINKS.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to}>{item.label}</Link>
                 </li>
-                <li>
-                  <Link to="/about" style={{ color: "white", textDecoration: "none", display: "flex", alignItems: "center", marginBottom: "12px" }}>
-                    <AiFillInfoCircle style={{ marginRight: "10px", fontSize: "1.2em" }} />
-                    About
-                  </Link>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="site-footer__bottom">
+          <p className="site-footer__credit">
+            Designed and Developed by {profile.name}
+          </p>
+          <ul className="site-footer__socials">
+            {profile.social.map((item) => {
+              const Icon = SOCIAL_ICONS[item.id] || BsGithub;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.label}
+                    className="site-footer__social-link"
+                  >
+                    <Icon size={17} aria-hidden="true" />
+                  </a>
                 </li>
-              </ul>
-            </Col>
-            <Col md="4">
-              <ul className="footer-nav-links">
-                <li>
-                  <Link to="/project" style={{ color: "white", textDecoration: "none", display: "flex", alignItems: "center", marginBottom: "12px" }}>
-                    <AiFillProject style={{ marginRight: "10px", fontSize: "1.2em" }} />
-                    Projects
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/certificates" style={{ color: "white", textDecoration: "none", display: "flex", alignItems: "center", marginBottom: "12px" }}>
-                    <FaCertificate style={{ marginRight: "10px", fontSize: "1.2em" }} />
-                    Certificates
-                  </Link>
-                </li>
-              </ul>
-            </Col>
-            <Col md="4">
-              <ul className="footer-nav-links">
-                <li>
-                  <Link to="/academic" style={{ color: "white", textDecoration: "none", display: "flex", alignItems: "center", marginBottom: "12px" }}>
-                    <FaGraduationCap style={{ marginRight: "10px", fontSize: "1.2em" }} />
-                    Academic
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/resume" style={{ color: "white", textDecoration: "none", display: "flex", alignItems: "center", marginBottom: "12px" }}>
-                    <FaFileAlt style={{ marginRight: "10px", fontSize: "1.2em" }} />
-                    Resume
-                  </Link>
-                </li>
-              </ul>
-            </Col>
-          </Row>
-        </Col>
-        <Col md="4" className="footer-body">
-        </Col>
-      </Row>
-      <Row style={{ marginTop: "30px", borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "20px" }}>
-        <Col md="6" className="footer-copywright">
-          <h3 style={{ fontSize: "1.1em", margin: "0" }}>Designed and Developed by Uday Chauhan</h3>
-        </Col>
-        <Col md="6" className="footer-body">
-          <ul className="footer-icons">
-            <li className="social-icons">
-              <a
-                href="https://github.com/uday-0408"
-                style={{ color: "white" }}
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <AiFillGithub />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://x.com/new244466666"
-                style={{ color: "white" }}
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <AiOutlineTwitter />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://www.linkedin.com/in/uday-chauhan-866669311"
-                style={{ color: "white" }}
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <FaLinkedinIn />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://www.instagram.com/uday_chauhan0408"
-                style={{ color: "white" }}
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <AiFillInstagram />
-              </a>
-            </li>
+              );
+            })}
           </ul>
-        </Col>
-      </Row>
-    </Container>
+        </div>
+      </div>
+    </footer>
   );
 }
 

@@ -1,115 +1,45 @@
 import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
 import AcademicCard from "./AcademicCard";
-import Particle from "../Particle";
-// import { ImBooks } from "react-icons/im";
+import academicData from "../../data/academic.json";
+import { resolveAcademicAsset } from "../../utils/assetResolver";
 
 function Academic() {
-  const academicData = [
-    {
-      title: "College Semester 6",
-      year: "2026",
-      image: require("../../Assets/Academic/sem6.png"),
-      description: "Sixth Semester Results",
-      score: "8.77",
-      scoreType: "SPI"
-    },
-    {
-      title: "College Semester 5",
-      year: "2026",
-      image: require("../../Assets/Academic/sem5.jpg"),
-      description: "Fifth Semester Results",
-      score: "7.90",
-      scoreType: "SPI"
-    },
-    {
-      title: "College Semester 4",
-      year: "2025",
-      image: require("../../Assets/Academic/sem4.jpeg"),
-      description: "Fourth Semester Results",
-      score: "9.36",
-      scoreType: "SPI"
-    },
-    {
-      title: "College Semester 3",
-      year: "2025",
-      image: require("../../Assets/Academic/sem3.jpeg"),
-      description: "Third Semester Results",
-      score: "9.29",
-      scoreType: "SPI"
-    },
-    {
-      title: "College Semester 2",
-      year: "2024",
-      image: require("../../Assets/Academic/sem2.jpeg"),
-      description: "Second Semester Results",
-      score: "8.74",
-      scoreType: "SPI"
-    },
-    {
-      title: "College Semester 1",
-      year: "2024",
-      image: require("../../Assets/Academic/sem1.jpeg"),
-      description: "First Semester Results",
-      score: "8.83",
-      scoreType: "SPI"
-    },
-    {
-      title: "Class 12 Results",
-      year: "2023",
-      image: require("../../Assets/Academic/class12.jpeg"),
-      description: "Higher Secondary Certificate",
-      score: "93.42",
-      scoreType: "Percentile"
-    },
-    {
-      title: "Class 10 Results",
-      year: "2021",
-      image: require("../../Assets/Academic/class10.jpeg"),
-      description: "Secondary School Certificate",
-      score: "96.47",
-      scoreType: "Percentile"
-    },
-  ];
-
   return (
-    <Container fluid className="academic-section">
-      <Particle />
-      <Container>
-        <Row style={{ justifyContent: "center", padding: "10px" }}>
-          <Col
-            md={7}
-            style={{
-              justifyContent: "center",
-              paddingTop: "30px",
-              paddingBottom: "50px",
-            }}
-          >
-            <h1 style={{ fontSize: "2.1em", paddingBottom: "20px" }}>
-              My <strong className="purple">Academic Results</strong>
-            </h1>
-            <p style={{ color: "white" }}>
-              Here are my academic achievements and results from Class 10 to
-              College.
+    <section className="page-section">
+      <div className="container">
+        <div className="section-header">
+          <div>
+            <h1>Academic results</h1>
+            <p
+              className="section-header__lead"
+              style={{ marginTop: "var(--space-sm)" }}
+            >
+              Verified marksheets and semester performance reports from Class 10
+              through B.E. Computer Engineering Semester 6 at LJIET.
             </p>
-          </Col>
-        </Row>
-        <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
+          </div>
+        </div>
+
+        <div className="card-grid-4">
           {academicData.map((academic, index) => (
-            <Col md={4} key={index} className="academic-card">
+            <div
+              key={academic.title}
+              className="motion-enter"
+              style={{ animationDelay: `${Math.min(index, 7) * 35}ms` }}
+            >
               <AcademicCard
                 title={academic.title}
                 year={academic.year}
-                image={academic.image}
+                image={resolveAcademicAsset(academic.image)}
                 description={academic.description}
                 score={academic.score}
                 scoreType={academic.scoreType}
               />
-            </Col>
+            </div>
           ))}
-        </Row>
-      </Container>
-    </Container>
+        </div>
+      </div>
+    </section>
   );
 }
 

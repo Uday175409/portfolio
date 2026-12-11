@@ -4,27 +4,24 @@ Update `badges.json` in this folder to control the badges displayed on the Certi
 
 ## Format
 
-Add objects to the JSON array in `badges.json`. Each badge requires `name` (or `title`) and `link`:
-
 ```json
 [
   {
-    "name": "Databricks Certified Data Engineer Associate",
-    "link": "https://credentials.databricks.com/your-badge-id",
+    "title": "Knowledge Badge - Databricks Data Privacy",
     "issuer": "Databricks",
-    "date": "2026-10-01",
-    "priority": 10,
-    "featured": true
+    "image": "Knowledge Badge - Databricks Data Privacy.png",
+    "link": "https://credentials.databricks.com/your-badge-id",
+    "priority": 200
   }
 ]
 ```
 
 ### Fields
-- `name` or `title` (required): Display name of the badge.
-- `link` (required): Public verification or badge URL.
+- `title` or `name` (required): Display name of the badge.
+- `link` (optional if `image` is provided): Public verification or badge URL.
+- `image` (optional): External image URL **or** filename inside `src/Assets/certificates/badge/`.
 - `issuer` (optional): Organization name shown on the card.
 - `date` (optional): Date earned shown on the card.
-- `description` (optional): Custom text shown on the card (defaults to a generated summary using the issuer or link domain).
-- `image` (optional): External image URL **or** filename inside `src/Assets/certificates/badge/` (e.g., `"Knowledge Badge - Databricks Data Privacy.png"`). Falls back to a styled badge icon when omitted.
-- `priority` (optional): Higher numbers appear first (e.g., `10` > `3` > `2` > `1`), respected in both **All Certificates** and **Badges**.
+- `description` (optional): Custom text shown on the card.
+- `priority` (optional): Higher numbers appear first (`400` Professional > `300` Courses > `200` Badges > `100` Participation). Use numbers like `250`, `210`, `205` to order badges within or above other tiers.
 - `featured` (optional): Set `true` to highlight the badge card.

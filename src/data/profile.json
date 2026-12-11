@@ -1,0 +1,75 @@
+{
+  "name": "Uday Chauhan",
+  "fullName": "Uday Ramkyash Chauhan",
+  "headline": "Data Engineer Intern & Full Stack Developer",
+  "summary": "Computer Engineering student at LJIET and Data Engineer Intern at Kenexai building data pipelines on Databricks and Snowflake alongside full-stack Python and React applications.",
+  "location": "Ahmedabad, Gujarat, India",
+  "certification": "Databricks Certified Data Engineer Associate",
+  "cgpa": "8.88",
+  "email": "uday.chauhan0408@gmail.com",
+  "githubUsername": "uday-0408",
+  "roles": [
+    "Data Engineer Intern",
+    "Full Stack Developer",
+    "Python & Databricks Engineer",
+    "React.js Developer"
+  ],
+  "record": [
+    {
+      "label": "Current Role",
+      "value": "Data Engineer Intern, Kenexai",
+      "meta": "Dec 2025 - Present",
+      "tone": "person"
+    },
+    {
+      "label": "Certification",
+      "value": "Databricks Certified Data Engineer Associate",
+      "meta": "Oct 2026",
+      "tone": "instrument"
+    },
+    {
+      "label": "Education",
+      "value": "B.E. Computer Engineering, LJIET",
+      "meta": "2023 - 2027",
+      "tone": "instrument"
+    },
+    {
+      "label": "Academic Standing",
+      "value": "8.88 / 10 CGPA",
+      "meta": "Sem 1 - Sem 6",
+      "tone": "instrument"
+    }
+  ],
+  "about": {
+    "intro": "Hi everyone! I'm Uday Chauhan from Gujarat, India. I'm currently a Computer Engineering Student at LJIET (L.J. Institute of Engineering and Technology) and a Data Engineer Intern at Kenexai.",
+    "focus": "I work across data engineering and full-stack development with Python frameworks (Django, FastAPI, Flask), React.js, Databricks, Snowflake, dbt, and Apache Airflow.",
+    "activities": [
+      "Building Innovative Projects",
+      "Learning New Technologies"
+    ],
+    "quote": "Code with passion, build with purpose!",
+    "quoteAuthor": "Uday"
+  },
+  "social": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/uday-0408"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/uday-chauhan-866669311"
+    },
+    {
+      "id": "twitter",
+      "label": "X",
+      "url": "https://x.com/new244466666"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/uday_chauhan0408"
+    }
+  ]
+}

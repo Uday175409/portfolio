@@ -1,0 +1,39 @@
+{
+  "skillset": [
+    { "name": "Python", "icon": "SiPython", "group": "Languages & Frameworks" },
+    { "name": "Java", "icon": "svg:Java.svg", "group": "Languages & Frameworks" },
+    { "name": "JavaScript", "icon": "SiJavascript", "group": "Languages & Frameworks" },
+    { "name": "Django", "icon": "SiDjango", "group": "Languages & Frameworks" },
+    { "name": "FastAPI", "icon": "SiFastapi", "group": "Languages & Frameworks" },
+    { "name": "Flask", "icon": "SiFlask", "group": "Languages & Frameworks" },
+    { "name": "React.js", "icon": "SiReact", "group": "Languages & Frameworks" },
+    { "name": "Node.js", "icon": "SiNodedotjs", "group": "Languages & Frameworks" },
+    { "name": "Express.js", "icon": "SiExpress", "group": "Languages & Frameworks" },
+    { "name": "Databricks", "icon": "SiDatabricks", "group": "Data Engineering & Platforms" },
+    { "name": "Snowflake", "icon": "SiSnowflake", "group": "Data Engineering & Platforms" },
+    { "name": "PySpark", "icon": "SiApachespark", "group": "Data Engineering & Platforms" },
+    { "name": "dbt", "icon": "SiDbt", "group": "Data Engineering & Platforms" },
+    { "name": "Apache Airflow", "icon": "SiApacheairflow", "group": "Data Engineering & Platforms" },
+    { "name": "Pandas", "icon": "SiPandas", "group": "Data Science & Libraries" },
+    { "name": "NumPy", "icon": "SiNumpy", "group": "Data Science & Libraries" },
+    { "name": "Scikit-learn", "icon": "SiScikitlearn", "group": "Data Science & Libraries" },
+    { "name": "PostgreSQL", "icon": "SiPostgresql", "group": "Databases & BI" },
+    { "name": "MongoDB", "icon": "SiMongodb", "group": "Databases & BI" },
+    { "name": "MySQL", "icon": "SiMysql", "group": "Databases & BI" },
+    { "name": "SQLite", "icon": "SiSqlite", "group": "Databases & BI" },
+    { "name": "SQL Server", "icon": "SiMicrosoftsqlserver", "group": "Databases & BI" },
+    { "name": "Power BI", "icon": "SiPowerbi", "group": "Databases & BI" }
+  ],
+  "tools": [
+    { "name": "Windows", "icon": "SiWindows11" },
+    { "name": "VS Code", "icon": "SiVisualstudiocode" },
+    { "name": "Chrome", "icon": "SiGooglechrome" },
+    { "name": "Git", "icon": "SiGit" },
+    { "name": "GitHub", "icon": "SiGithub" },
+    { "name": "Postman", "icon": "SiPostman" },
+    { "name": "Docker", "icon": "SiDocker" },
+    { "name": "Ubuntu / WSL2", "icon": "SiUbuntu" },
+    { "name": "Android Studio", "icon": "SiAndroidstudio" },
+    { "name": "SnowSQL", "icon": "SiWindowsterminal" }
+  ]
+}

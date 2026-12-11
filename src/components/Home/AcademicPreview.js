@@ -1,61 +1,42 @@
 import React from "react";
-import { Container, Row, Col, Button } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
-import { BsArrowRight, BsBook } from "react-icons/bs";
+import { Link } from "react-router-dom";
+import { BsArrowRight, BsMortarboard } from "react-icons/bs";
+import profile from "../../data/profile.json";
 
 function AcademicPreview() {
-  const navigate = useNavigate();
-
-  const handleViewAllAcademic = () => {
-    navigate('/academic');
-  };
-
   return (
-    <Container fluid className="academic-preview-section" style={{ paddingTop: "80px", paddingBottom: "80px" }}>
-      <Container>
-        <Row>
-          <Col md={12} style={{ textAlign: "center" }}>
-            <div style={{ marginBottom: "30px" }}>
-              <BsBook style={{ fontSize: "4em", color: "#623686", marginBottom: "20px" }} />
-              <h2 className="project-heading" style={{ marginBottom: "15px" }}>
-                <strong className="purple">Academic Results</strong>
-              </h2>
-              <p style={{ color: "white", fontSize: "1.1em", marginBottom: "30px" }}>
-                Check out my academic journey from Class 10 to current college semesters.
-              </p>
-            </div>
-            
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={handleViewAllAcademic}
-              style={{
-                backgroundColor: "transparent",
-                border: "2px solid #623686",
-                color: "#623686",
-                padding: "15px 40px",
-                fontSize: "1.2em",
-                fontWeight: "600",
-                transition: "all 0.3s ease",
-                borderRadius: "8px"
-              }}
-              onMouseEnter={(e) => {
-                e.target.style.backgroundColor = "#623686";
-                e.target.style.color = "white";
-                e.target.style.transform = "translateY(-2px)";
-              }}
-              onMouseLeave={(e) => {
-                e.target.style.backgroundColor = "transparent";
-                e.target.style.color = "#623686";
-                e.target.style.transform = "translateY(0px)";
-              }}
-            >
-              View Academic Results <BsArrowRight style={{ marginLeft: "8px" }} />
-            </Button>
-          </Col>
-        </Row>
-      </Container>
-    </Container>
+    <div className="contrast-card">
+      <div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginBottom: "var(--space-md)",
+          }}
+        >
+          <span className="contrast-card__stat">
+            {profile.cgpa || "8.88"}
+          </span>
+          <BsMortarboard
+            size={28}
+            style={{ color: "var(--color-saffron)" }}
+            aria-hidden="true"
+          />
+        </div>
+        <h3 style={{ marginBottom: "var(--space-sm)" }}>Academic results</h3>
+        <p className="contrast-card__desc">
+          Verified marksheets from Class 10 and Class 12 through six semesters
+          of B.E. Computer Engineering at LJIET.
+        </p>
+      </div>
+      <div>
+        <Link to="/academic" className="btn-studio btn-studio--dark-outline">
+          <span>View academic results</span>
+          <BsArrowRight size={15} aria-hidden="true" />
+        </Link>
+      </div>
+    </div>
   );
 }
 
